@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta de Leitura 2026 · Lanterns & Lore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment:   #F5EDD8;
+    --parchment2:  #EDE0C4;
+    --wine:        #8A1C3C;
+    --wine-light:  #B5304F;
+    --wine-pale:   #F5E0E6;
+    --gold:        #C9A84C;
+    --ink:         #2C1A0E;
+    --ink-soft:    #5C3D28;
+    --ink-faint:   #9C7A5A;
+    --green:       #1D7A56;
+    --green-pale:  #D4EDE4;
+    --amber:       #B87C1A;
+    --amber-pale:  #FDF0D0;
+    --red-pale:    #FAECE7;
+    --red:         #7A2010;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem 3rem;
+  }
+
+  /* Subtle texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  /* ── Header ─────────────────────────────────────── */
+  .header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+  .header-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: .4rem;
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: .6rem;
+    justify-content: center;
+  }
+  .header-rule span {
+    height: 1px;
+    width: 60px;
+    background: var(--gold);
+    opacity: .7;
+    display: block;
+  }
+  .header-rule em {
+    color: var(--gold);
+    font-size: 14px;
+    font-style: normal;
+  }
+
+  /* ── Card ────────────────────────────────────────── */
+  .card {
+    background: #FFFDF5;
+    border: 1px solid var(--parchment2);
+    border-top: 3px solid var(--wine);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 12px rgba(44,26,14,.07);
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--parchment2);
+  }
+
+  /* ── Metrics ─────────────────────────────────────── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .metric {
+    background: var(--parchment);
+    border: 1px solid var(--parchment2);
+    border-radius: 4px;
+    padding: .65rem .5rem;
+    text-align: center;
+  }
+  .metric-val {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--wine);
+    line-height: 1;
+  }
+  .metric-lbl {
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    line-height: 1.3;
+    font-style: italic;
+  }
+
+  /* ── Progress bar ────────────────────────────────── */
+  .progress-wrap {
+    margin-bottom: .6rem;
+  }
+  .progress-track {
+    height: 5px;
+    background: var(--parchment2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--wine);
+    border-radius: 3px;
+    transition: width .4s ease;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .badge {
+    font-family: 'Cinzel', serif;
+    font-size: 9.5px;
+    letter-spacing: .08em;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .badge-ok     { background: var(--green-pale); color: var(--green); }
+  .badge-warn   { background: var(--amber-pale); color: var(--amber); }
+  .badge-danger { background: var(--red-pale);   color: var(--red); }
+  .status-txt {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ── Sliders ─────────────────────────────────────── */
+  .row-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    margin-bottom: 1rem;
+  }
+  label {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+    font-style: italic;
+  }
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .range-row input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    background: var(--parchment2);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  .range-row input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    background: var(--wine);
+    border-radius: 50%;
+    border: 2px solid #FFFDF5;
+    box-shadow: 0 0 0 1px var(--wine);
+  }
+  .range-row input[type=range]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    background: var(--wine);
+    border-radius: 50%;
+    border: 2px solid #FFFDF5;
+    box-shadow: 0 0 0 1px var(--wine);
+    cursor: pointer;
+  }
+  .range-val {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--wine);
+    min-width: 30px;
+    text-align: right;
+  }
+
+  /* ── Book list ───────────────────────────────────── */
+  .book-list {
+    max-height: 280px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--parchment2) transparent;
+  }
+  .book-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--parchment2);
+  }
+  .book-item:last-child { border-bottom: none; }
+  .book-num {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--ink-faint);
+    min-width: 20px;
+  }
+  .book-name {
+    flex: 1;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .book-name input {
+    border: none;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--ink);
+    width: 100%;
+    outline: none;
+  }
+  .book-name input::placeholder { color: var(--ink-faint); font-style: italic; }
+  .book-name input:focus { border-bottom: 1px solid var(--wine-light); }
+  .book-days {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .book-del {
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--ink-faint);
+    background: none;
+    border: none;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color .15s;
+  }
+  .book-del:hover { color: var(--wine); }
+
+  .add-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--wine);
+    background: none;
+    border: 1px solid var(--wine);
+    border-radius: 2px;
+    padding: 5px 14px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background .15s, color .15s;
+  }
+  .add-btn:hover { background: var(--wine-pale); }
+
+  /* ── Footer ──────────────────────────────────────── */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-style: italic;
+    margin-top: .5rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="header-eyebrow">Lanterns &amp; Lore</div>
+    <h1>Meta de Leitura 2026</h1>
+    <div class="header-rule"><span></span><em>✦</em><span></span></div>
+  </header>
+
+  <!-- Configurações -->
+  <div class="card">
+    <div class="section-title">Configurações</div>
+    <div class="row-inputs">
+      <div>
+        <label>Livros já lidos em 2026</label>
+        <div class="range-row">
+          <input type="range" id="lidos" min="0" max="20" value="3" step="1" oninput="calc()">
+          <span class="range-val" id="lidos-val">3</span>
+        </div>
+      </div>
+      <div>
+        <label>Páginas médias por livro</label>
+        <div class="range-row">
+          <input type="range" id="paginas" min="100" max="600" value="250" step="10" oninput="calc()">
+          <span class="range-val" id="paginas-val">250</span>
+        </div>
+      </div>
+      <div>
+        <label>Páginas que você lê por hora</label>
+        <div class="range-row">
+          <input type="range" id="velocidade" min="10" max="80" value="25" step="1" oninput="calc()">
+          <span class="range-val" id="velocidade-val">25</span>
+        </div>
+      </div>
+      <div>
+        <label>Minutos de leitura por dia</label>
+        <div class="range-row">
+          <input type="range" id="minutos" min="15" max="120" value="30" step="5" oninput="calc()">
+          <span class="range-val" id="minutos-val">30</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Métricas -->
+  <div class="card">
+    <div class="section-title">Projeção</div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-val" id="m-restantes">17</div><div class="metric-lbl">livros restantes</div></div>
+      <div class="metric"><div class="metric-val" id="m-dias">10</div><div class="metric-lbl">dias por livro</div></div>
+      <div class="metric"><div class="metric-val" id="m-pag-dia">12</div><div class="metric-lbl">págs. por dia</div></div>
+      <div class="metric"><div class="metric-val" id="m-prazo">Dez</div><div class="metric-lbl">conclusão</div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="prog" style="width:15%"></div></div>
+      <div class="status-row">
+        <span class="badge badge-ok" id="status-badge">✓ No caminho</span>
+        <span class="status-txt" id="status-txt">Leu 3 de 20 livros</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista -->
+  <div class="card">
+    <div class="section-title">Lista de livros</div>
+    <div class="book-list" id="book-list"></div>
+    <button class="add-btn" onclick="addBook()">+ Adicionar livro</button>
+  </div>
+
+  <p class="footer">moon_diiary · lanternslore.blogspot.com</p>
+</div>
+
+<script>
+const defaultBooks = [
+  "Atomic Habits","O Poder do Hábito","Sapiens",
+  "","","","","","","","","","","","","","","","",""
+];
+let books = defaultBooks.map((n,i) => ({id: i+1, name: n}));
+
+function getDaysLeft() {
+  const hoje = new Date();
+  const fim = new Date(2026, 11, 31);
+  return Math.max(1, Math.floor((fim - hoje) / (1000*60*60*24)));
+}
+
+function calc() {
+  const lidos    = parseInt(document.getElementById('lidos').value);
+  const paginas  = parseInt(document.getElementById('paginas').value);
+  const vel      = parseInt(document.getElementById('velocidade').value);
+  const min      = parseInt(document.getElementById('minutos').value);
+
+  document.getElementById('lidos-val').textContent    = lidos;
+  document.getElementById('paginas-val').textContent  = paginas;
+  document.getElementById('velocidade-val').textContent = vel;
+  document.getElementById('minutos-val').textContent  = min;
+
+  const pagsDia       = Math.round((vel * min) / 60);
+  const diasPorLivro  = Math.max(1, Math.round(paginas / pagsDia));
+  const restantes     = 20 - lidos;
+  const diasNecessarios = restantes * diasPorLivro;
+  const diasRestantes = getDaysLeft();
+
+  document.getElementById('m-restantes').textContent = restantes;
+  document.getElementById('m-dias').textContent      = diasPorLivro;
+  document.getElementById('m-pag-dia').textContent   = pagsDia;
+
+  const hoje = new Date();
+  const conclusao = new Date(hoje.getTime() + diasNecessarios * 86400000);
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const anoExtra = conclusao.getFullYear() > 2026 ? ' ' + conclusao.getFullYear() : '';
+  const mesConc = conclusao <= new Date(2026,11,31)
+    ? meses[conclusao.getMonth()] + anoExtra
+    : '> Dez';
+  document.getElementById('m-prazo').textContent = mesConc;
+
+  const pct = Math.round((lidos / 20) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+
+  const badge = document.getElementById('status-badge');
+  const txt   = document.getElementById('status-txt');
+  txt.textContent = `Leu ${lidos} de 20 · ${diasRestantes} dias até 31/dez`;
+
+  if (diasNecessarios <= diasRestantes) {
+    badge.className = 'badge badge-ok';     badge.textContent = '✓ No caminho';
+  } else if (diasNecessarios <= diasRestantes * 1.2) {
+    badge.className = 'badge badge-warn';   badge.textContent = '⚠ Apertado';
+  } else {
+    badge.className = 'badge badge-danger'; badge.textContent = '✗ Precisa acelerar';
+  }
+
+  renderBooks(diasPorLivro);
+}
+
+function renderBooks(diasPorLivro) {
+  const list = document.getElementById('book-list');
+  list.innerHTML = '';
+  books.forEach((b, i) => {
+    const div = document.createElement('div');
+    div.className = 'book-item';
+    div.innerHTML = `
+      <span class="book-num">${i+1}</span>
+      <span class="book-name">
+        <input type="text" placeholder="Título do livro…"
+          value="${b.name.replace(/"/g,'&quot;')}"
+          oninput="books[${i}].name=this.value">
+      </span>
+      <span class="book-days">~${diasPorLivro}d</span>
+      <button class="book-del" onclick="delBook(${i})" aria-label="Remover">×</button>`;
+    list.appendChild(div);
+  });
+}
+
+function addBook() {
+  if (books.length >= 20) return;
+  books.push({id: Date.now(), name: ''});
+  calc();
+  setTimeout(() => {
+    const inputs = document.querySelectorAll('#book-list .book-name input');
+    if (inputs.length) inputs[inputs.length-1].focus();
+  }, 50);
+}
+
+function delBook(idx) {
+  books.splice(idx, 1);
+  calc();
+}
+
+calc();
+</script>
+</body>
+</html>
